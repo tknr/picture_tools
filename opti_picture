@@ -10,6 +10,19 @@ if [ $# -eq 0 ]; then
 	exit 1
 fi
 
+if !(type "pngquant" > /dev/null 2>&1); then
+        echo "requires pngquant."
+        exit 1
+fi
+if !(type "jpegoptim" > /dev/null 2>&1); then
+        echo "requires jpegoptim."
+        exit 1
+fi
+if !(type "gifsicle" > /dev/null 2>&1); then
+        echo "requires gifsicle."
+        exit 1
+fi
+
 ## https://qiita.com/hit/items/e95298f689a1ee70ae4a
 _pcnt=`pgrep -fo ${CMDNAME} | wc -l`
 if [ ${_pcnt} -gt 1 ]; then
