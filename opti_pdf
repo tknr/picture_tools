@@ -31,6 +31,7 @@ do
                 ls -lh "${FILENAME}"
                 serial=`uuidgen` || continue
                 gs -sDEVICE=pdfwrite -dCompatibilityLevel=1.4 -dPDFSETTINGS=/ebook -dDownsampleColorImages=true -dColorImageResolution=300 -dNOPAUSE -dBATCH -sOutputFile=/tmp/${serial}.pdf "${FILENAME}" || continue
+		ls -lh "${FILENAME}"
                 ls -lh /tmp/${serial}.pdf || continue
                 /bin/cp -vf /tmp/${serial}.pdf "${FILENAME}" || continue
                 /bin/rm -vf /tmp/${serial}.pdf || continue
